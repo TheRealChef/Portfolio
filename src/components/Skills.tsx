@@ -17,7 +17,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: 'Tools & Practices',
-    skills: ['Git', 'Docker', 'Azure', 'CI/CD', 'Agile / Scrum', 'Clean Architecture', 'SOLID', 'Unit Testing'],
+    skills: ['Git', 'Docker', 'Azure', 'CI/CD', 'Agile / Scrum', 'Clean Architecture', 'SOLID', 'Unit Testing', 'Technical Documentation', 'Development Planning'],
   },
 ]
 
