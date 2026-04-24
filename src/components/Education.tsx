@@ -16,8 +16,8 @@ const EDUCATION = [
   {
     degree: 'Bachelor of Computing — Programmer',
     subtitle: 'Sveučilišni prijediplomski studij',
-    institution: 'College of Computing',
-    location: 'Croatia',
+    institution: 'Veleučilište u Bjelovaru',
+    location: 'Bjelovar, Croatia',
     period: '2018 — 2022',
     status: 'incomplete' as const,
     description:
