@@ -6,7 +6,7 @@ export default function Now() {
   const { t } = useLanguage()
 
   return (
-    <section id="now" className="py-28 px-6 bg-zinc-900/20">
+    <section id="now" className="section-shell section-rule bg-zinc-900/20">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={t.now.label}

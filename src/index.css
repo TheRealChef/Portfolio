@@ -234,6 +234,33 @@ html.theme-light .ring-offset-zinc-950 {
 }
 
 @layer utilities {
+  .section-shell {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: clamp(5.25rem, 8.5vw, 8rem);
+    padding-bottom: clamp(5.25rem, 8.5vw, 8rem);
+  }
+
+  .section-rule {
+    position: relative;
+  }
+
+  .section-rule::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 72rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(63, 63, 70, 0.85), transparent);
+    pointer-events: none;
+  }
+
+  html.theme-light .section-rule::before {
+    background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.55), transparent);
+  }
+
   .dot-grid {
     background-image: radial-gradient(circle, #3f3f46 1px, transparent 1px);
     background-size: 28px 28px;

@@ -58,12 +58,7 @@ export default function Navbar() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-2 group"
         >
-          <span className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center text-white font-bold text-sm">
-            HK
-          </span>
-          <span className="font-semibold text-zinc-100 group-hover:text-white transition-colors hidden sm:block">
-            {SITE.name}
-          </span>
+          <BrandMark className="w-14 h-9" />
         </button>
 
         {/* Desktop links */}
@@ -81,6 +76,11 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 text-emerald-300 text-xs font-medium whitespace-nowrap">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
+            {t.nav.availableNow}
+          </span>
+
           <button
             onClick={toggleTheme}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-100 text-xs font-medium transition-all duration-150"
@@ -121,8 +121,9 @@ export default function Navbar() {
 
           <a
             href={`mailto:${SITE.email}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium whitespace-nowrap shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/35 transition-all"
           >
+            <MailIcon />
             {t.nav.hireMe}
           </a>
         </div>
@@ -199,8 +200,9 @@ export default function Navbar() {
                 </button>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="flex-1 block text-center px-4 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium whitespace-nowrap transition-colors"
                 >
+                  <MailIcon />
                   {t.nav.hireMe}
                 </a>
               </li>
@@ -233,5 +235,32 @@ function MoonIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 3a7.5 7.5 0 1 0 9 9A9 9 0 1 1 12 3z" />
     </svg>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </svg>
+  )
+}
+
+function BrandMark({ className }: { className?: string }) {
+  return (
+    <span className={`rounded-xl border border-indigo-400/50 bg-gradient-to-b from-indigo-500/15 to-sky-500/10 text-indigo-300 inline-flex items-center justify-center px-2 shadow-sm shadow-indigo-500/25 transition-all duration-200 group-hover:border-indigo-300/80 group-hover:text-indigo-200 group-hover:shadow-indigo-500/40 ${className ?? ''}`}>
+      <svg width="100%" height="100%" viewBox="0 0 48 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="40" height="22" rx="4" />
+        <path d="M24 26v3" />
+        <path d="M17 30h14" />
+        <path d="M14 10v10" />
+        <path d="M14 15h6" />
+        <path d="M20 10v10" />
+        <path d="M28 10v10" />
+        <path d="M28 15l6-5" />
+        <path d="M28 15l6 5" />
+      </svg>
+    </span>
   )
 }

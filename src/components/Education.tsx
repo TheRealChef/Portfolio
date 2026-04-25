@@ -7,7 +7,7 @@ export default function Education() {
   const EDUCATION = t.education.items
 
   return (
-    <section id="education" className="py-28 px-6 bg-zinc-900/30">
+    <section id="education" className="section-shell section-rule bg-zinc-900/30">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={t.education.label}

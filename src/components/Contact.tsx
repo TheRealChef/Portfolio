@@ -33,6 +33,12 @@ export default function Contact() {
     },
   ]
 
+  const PROOF_ITEMS = [
+    { text: t.contact.proofEnterprise, icon: <BriefcaseIcon /> },
+    { text: t.contact.proofFirefighter, icon: <ShieldIcon /> },
+    { text: t.contact.proofFootball, icon: <TrophyIcon /> },
+  ]
+
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setPending(true)
@@ -63,13 +69,30 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-28 px-6">
+    <section id="contact" className="section-shell section-rule">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={t.contact.label}
           title={t.contact.title}
           description={t.contact.description}
         />
+
+        <FadeIn>
+          <div className="mb-8 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-5">
+            <p className="text-zinc-300 text-sm font-medium mb-3">{t.contact.proofTitle}</p>
+            <div className="flex flex-wrap gap-2.5">
+              {PROOF_ITEMS.map((item) => (
+                <span
+                  key={item.text}
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs sm:text-sm"
+                >
+                  <span className="text-indigo-300">{item.icon}</span>
+                  {item.text}
+                </span>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
 
         <div className="grid md:grid-cols-3 gap-5 mb-10">
           {LINKS.map((link, i) => (
@@ -163,7 +186,7 @@ export default function Contact() {
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold transition-colors"
                 >
                   <EnvelopeIcon />
-                  {pending ? t.contact.sending : t.contact.submit}
+                  {pending ? t.contact.sending : t.hero.getInTouch}
                 </button>
               </div>
 
@@ -206,6 +229,37 @@ function LinkedInIcon() {
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
       <rect x="2" y="9" width="4" height="12" />
       <circle cx="4" cy="4" r="2" />
+    </svg>
+  )
+}
+
+function BriefcaseIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="2" y="7" width="20" height="14" rx="2" />
+      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+      <path d="M2 13h20" />
+    </svg>
+  )
+}
+
+function ShieldIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M12 3 4 7v6c0 5 3.5 7.7 8 9 4.5-1.3 8-4 8-9V7l-8-4Z" />
+    </svg>
+  )
+}
+
+function TrophyIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M8 4h8v3a4 4 0 1 1-8 0V4Z" />
+      <path d="M10 14h4" />
+      <path d="M12 14v4" />
+      <path d="M9 22h6" />
+      <path d="M6 7H4a2 2 0 0 0 2 2" />
+      <path d="M18 7h2a2 2 0 0 1-2 2" />
     </svg>
   )
 }

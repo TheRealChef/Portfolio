@@ -16,7 +16,7 @@ export default function About() {
   ]
 
   return (
-    <section id="about" className="py-28 px-6">
+    <section id="about" className="section-shell section-rule">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={t.about.label}

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
@@ -14,8 +14,36 @@ const Education = lazy(() => import('./components/Education'))
 const Now = lazy(() => import('./components/Now'))
 const Personal = lazy(() => import('./components/Personal'))
 const Contact = lazy(() => import('./components/Contact'))
+const CaseStudy = lazy(() => import('./components/CaseStudy'))
+
+type Route =
+  | { type: 'home' }
+  | { type: 'case-study'; projectId: number }
+
+function parseRoute(hash: string): Route {
+  const prefix = '#/case-study/'
+  if (hash.startsWith(prefix)) {
+    const id = Number(hash.slice(prefix.length))
+    if (Number.isInteger(id) && id > 0) {
+      return { type: 'case-study', projectId: id }
+    }
+  }
+  return { type: 'home' }
+}
 
 export default function App() {
+  const [route, setRoute] = useState<Route>(() => parseRoute(window.location.hash))
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(parseRoute(window.location.hash))
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [route])
+
   return (
     <ThemeProvider>
       <LanguageProvider>
@@ -24,17 +52,25 @@ export default function App() {
           <div className="min-h-screen bg-zinc-950">
             <Navbar />
             <main id="main-content" tabIndex={-1}>
-              <Hero />
-              <Suspense fallback={<SectionFallback />}>
-                <About />
-                <Skills />
-                <Experience />
-                <Education />
-                <Projects />
-                <Now />
-                <Personal />
-                <Contact />
-              </Suspense>
+              {route.type === 'home' ? (
+                <>
+                  <Hero />
+                  <Suspense fallback={<SectionFallback />}>
+                    <About />
+                    <Skills />
+                    <Experience />
+                    <Education />
+                    <Projects />
+                    <Now />
+                    <Personal />
+                    <Contact />
+                  </Suspense>
+                </>
+              ) : (
+                <Suspense fallback={<SectionFallback />}>
+                  <CaseStudy projectId={route.projectId} />
+                </Suspense>
+              )}
             </main>
             <Footer />
           </div>

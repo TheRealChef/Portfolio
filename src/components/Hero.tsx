@@ -33,7 +33,9 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-medium mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          {t.hero.available}
+          <span>{t.hero.available}</span>
+          <span className="text-emerald-500/70">•</span>
+          <span>{t.hero.responseTime}</span>
         </motion.div>
 
         {/* Name */}
@@ -67,6 +69,15 @@ export default function Hero() {
           className="text-zinc-500 text-lg max-w-xl mx-auto mb-10"
         >
           {t.hero.tagline}
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.52 }}
+          className="text-zinc-400 text-sm sm:text-base max-w-3xl mx-auto mb-10"
+        >
+          {t.hero.credibility}
         </motion.p>
 
         {/* CTA Buttons */}

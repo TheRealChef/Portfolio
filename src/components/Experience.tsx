@@ -7,7 +7,7 @@ export default function Experience() {
   const EXPERIENCE = t.experience.items
 
   return (
-    <section id="experience" className="py-28 px-6">
+    <section id="experience" className="section-shell section-rule">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={t.experience.label}

@@ -14,7 +14,7 @@ export default function Personal() {
   ]
 
   return (
-    <section id="personal" className="py-28 px-6">
+    <section id="personal" className="section-shell section-rule">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={p.label}

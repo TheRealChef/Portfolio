@@ -40,7 +40,7 @@ export default function Skills() {
   const { t } = useLanguage()
 
   return (
-    <section id="skills" className="py-28 px-6 bg-zinc-900/30">
+    <section id="skills" className="section-shell section-rule bg-zinc-900/30">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
           label={t.skills.label}
