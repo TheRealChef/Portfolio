@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { translations } from '../i18n/translations'
 import type { Language } from '../i18n/translations'
@@ -12,7 +12,15 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null)
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en')
+  const [language, setLanguage] = useState<Language>(() => {
+    const saved = localStorage.getItem('language')
+    return saved === 'hr' || saved === 'en' ? saved : 'en'
+  })
+
+  useEffect(() => {
+    localStorage.setItem('language', language)
+    document.documentElement.lang = language
+  }, [language])
 
   const toggleLanguage = () => setLanguage((prev) => (prev === 'en' ? 'hr' : 'en'))
 

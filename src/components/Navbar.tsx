@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SITE } from '../config'
 import { useLanguage } from '../context/LanguageContext'
+import { useAccessibility } from '../context/AccessibilityContext'
+import { useTheme } from '../context/ThemeContext'
 
 const NAV_HREFS = [
   '#about',
@@ -9,6 +11,7 @@ const NAV_HREFS = [
   '#experience',
   '#education',
   '#projects',
+  '#now',
   '#personal',
   '#contact',
 ] as const
@@ -17,6 +20,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { language, toggleLanguage, t } = useLanguage()
+  const { highContrast, reducedMotion, toggleHighContrast, toggleReducedMotion } = useAccessibility()
+  const { theme, toggleTheme } = useTheme()
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20)
@@ -35,6 +40,7 @@ export default function Navbar() {
     t.nav.experience,
     t.nav.education,
     t.nav.projects,
+    t.nav.now,
     t.nav.personal,
     t.nav.contact,
   ]
@@ -75,6 +81,34 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden md:flex items-center gap-2">
+          <button
+            onClick={toggleTheme}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-100 text-xs font-medium transition-all duration-150"
+            aria-label="Toggle color theme"
+            aria-pressed={theme === 'light'}
+          >
+            {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+            {t.nav.theme}: {theme === 'dark' ? t.nav.dark : t.nav.light}
+          </button>
+
+          <button
+            onClick={toggleHighContrast}
+            className="px-3 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-100 text-xs font-medium transition-all duration-150"
+            aria-label="Toggle high contrast"
+            aria-pressed={highContrast}
+          >
+            {t.nav.contrast}: {highContrast ? 'On' : 'Off'}
+          </button>
+
+          <button
+            onClick={toggleReducedMotion}
+            className="px-3 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-100 text-xs font-medium transition-all duration-150"
+            aria-label="Toggle reduced motion"
+            aria-pressed={reducedMotion}
+          >
+            {t.nav.motion}: {reducedMotion ? 'On' : 'Off'}
+          </button>
+
           {/* Language toggle */}
           <button
             onClick={toggleLanguage}
@@ -136,6 +170,27 @@ export default function Navbar() {
               ))}
               <li className="pt-2 flex gap-2">
                 <button
+                  onClick={toggleTheme}
+                  className="flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium transition-colors"
+                >
+                  {theme === 'dark' ? <MoonIcon /> : <SunIcon />}
+                  {t.nav.theme}: {theme === 'dark' ? t.nav.dark : t.nav.light}
+                </button>
+                <button
+                  onClick={toggleHighContrast}
+                  className="flex-1 flex items-center justify-center px-4 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium transition-colors"
+                >
+                  {t.nav.contrast}: {highContrast ? 'On' : 'Off'}
+                </button>
+              </li>
+              <li className="flex gap-2">
+                <button
+                  onClick={toggleReducedMotion}
+                  className="flex-1 flex items-center justify-center px-4 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium transition-colors"
+                >
+                  {t.nav.motion}: {reducedMotion ? 'On' : 'Off'}
+                </button>
+                <button
                   onClick={toggleLanguage}
                   className="flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium transition-colors"
                 >
@@ -154,5 +209,29 @@ export default function Navbar() {
         )}
       </AnimatePresence>
     </header>
+  )
+}
+
+function SunIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3a7.5 7.5 0 1 0 9 9A9 9 0 1 1 12 3z" />
+    </svg>
   )
 }

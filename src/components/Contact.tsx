@@ -1,3 +1,4 @@
+import { FormEvent, useState } from 'react'
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
 import { SITE } from '../config'
@@ -5,6 +6,8 @@ import { useLanguage } from '../context/LanguageContext'
 
 export default function Contact() {
   const { t } = useLanguage()
+  const [pending, setPending] = useState(false)
+  const [result, setResult] = useState<'success' | 'error' | null>(null)
 
   const LINKS = [
     {
@@ -29,6 +32,35 @@ export default function Contact() {
       description: t.contact.linkedinDesc,
     },
   ]
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setPending(true)
+    setResult(null)
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    formData.append('_captcha', 'false')
+    formData.append('_subject', '[Portfolio] New message')
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      })
+
+      if (!res.ok) throw new Error('Failed to submit form')
+      setResult('success')
+      form.reset()
+    } catch {
+      setResult('error')
+    } finally {
+      setPending(false)
+    }
+  }
 
   return (
     <section id="contact" className="py-28 px-6">
@@ -60,14 +92,90 @@ export default function Contact() {
         </div>
 
         <FadeIn delay={0.3}>
-          <div className="text-center">
-            <a
-              href={`mailto:${SITE.email}`}
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold transition-all duration-150 hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5"
-            >
-              <EnvelopeIcon />
-              {t.contact.sendEmail}
-            </a>
+          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8">
+            <h3 className="text-zinc-100 font-semibold mb-6">{t.contact.formTitle}</h3>
+
+            <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4" noValidate>
+              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+
+              <div>
+                <label htmlFor="contact-name" className="block text-zinc-400 text-sm mb-2">
+                  {t.contact.name}
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder={t.contact.placeholderName}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-email" className="block text-zinc-400 text-sm mb-2">
+                  {t.contact.email}
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder={t.contact.placeholderEmail}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label htmlFor="contact-subject" className="block text-zinc-400 text-sm mb-2">
+                  {t.contact.subject}
+                </label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder={t.contact.placeholderSubject}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500"
+                />
+              </div>
+
+              <div className="md:col-span-2">
+                <label htmlFor="contact-message" className="block text-zinc-400 text-sm mb-2">
+                  {t.contact.message}
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows={6}
+                  placeholder={t.contact.placeholderMessage}
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500 resize-y"
+                />
+              </div>
+
+              <div className="md:col-span-2 flex items-center justify-between gap-3 flex-wrap">
+                <p className="text-xs text-zinc-500">{SITE.email}</p>
+
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold transition-colors"
+                >
+                  <EnvelopeIcon />
+                  {pending ? t.contact.sending : t.contact.submit}
+                </button>
+              </div>
+
+              <div className="md:col-span-2" aria-live="polite">
+                {result === 'success' && (
+                  <p className="text-emerald-400 text-sm">{t.contact.success}</p>
+                )}
+                {result === 'error' && (
+                  <p className="text-red-400 text-sm">{t.contact.error}</p>
+                )}
+              </div>
+            </form>
           </div>
         </FadeIn>
       </div>

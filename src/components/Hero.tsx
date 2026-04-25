@@ -1,20 +1,27 @@
 import { motion } from 'framer-motion'
 import { SITE } from '../config'
 import { useLanguage } from '../context/LanguageContext'
+import { useTheme } from '../context/ThemeContext'
 
 const TECH_TAGS = ['.NET', 'Angular', 'Node.js', 'TypeScript', 'SQL', 'C#']
 
 export default function Hero() {
   const { t } = useLanguage()
+  const { theme } = useTheme()
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 dot-grid opacity-40" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-zinc-950" />
+      <div className={`absolute inset-0 dot-grid ${theme === 'light' ? 'opacity-70' : 'opacity-40'}`} />
+      <div className={`absolute inset-0 ${theme === 'light' ? 'bg-gradient-to-b from-white/30 via-stone-50/10 to-stone-100/80' : 'bg-gradient-to-b from-transparent via-transparent to-zinc-950'}`} />
       <div
         className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-10 blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #6366f1, transparent 70%)' }}
+        style={{
+          background: theme === 'light'
+            ? 'radial-gradient(circle, rgba(79, 70, 229, 0.35), rgba(56, 189, 248, 0.12), transparent 70%)'
+            : 'radial-gradient(circle, #6366f1, transparent 70%)',
+          opacity: theme === 'light' ? 0.25 : 0.1,
+        }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-16 text-center">
