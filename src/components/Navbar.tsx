@@ -1,20 +1,22 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SITE } from '../config'
+import { useLanguage } from '../context/LanguageContext'
 
-const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Education', href: '#education' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Personal', href: '#personal' },
-  { label: 'Contact', href: '#contact' },
-]
+const NAV_HREFS = [
+  '#about',
+  '#skills',
+  '#experience',
+  '#education',
+  '#projects',
+  '#personal',
+  '#contact',
+] as const
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { language, toggleLanguage, t } = useLanguage()
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20)
@@ -26,6 +28,16 @@ export default function Navbar() {
     setMenuOpen(false)
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
+
+  const navLabels = [
+    t.nav.about,
+    t.nav.skills,
+    t.nav.experience,
+    t.nav.education,
+    t.nav.projects,
+    t.nav.personal,
+    t.nav.contact,
+  ]
 
   return (
     <header
@@ -50,24 +62,36 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map(({ label, href }) => (
+          {NAV_HREFS.map((href, i) => (
             <li key={href}>
               <button
                 onClick={() => handleNav(href)}
                 className="px-4 py-2 text-sm text-zinc-400 hover:text-zinc-100 rounded-lg hover:bg-zinc-800/60 transition-all duration-150"
               >
-                {label}
+                {navLabels[i]}
               </button>
             </li>
           ))}
         </ul>
 
-        <a
-          href={`mailto:${SITE.email}`}
-          className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-colors"
-        >
-          Hire me
-        </a>
+        <div className="hidden md:flex items-center gap-2">
+          {/* Language toggle */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-400 hover:text-zinc-100 text-sm font-medium transition-all duration-150"
+            aria-label="Switch language"
+          >
+            <span>{language === 'en' ? '🇭🇷' : '🇬🇧'}</span>
+            <span>{language === 'en' ? 'HR' : 'EN'}</span>
+          </button>
+
+          <a
+            href={`mailto:${SITE.email}`}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-colors"
+          >
+            {t.nav.hireMe}
+          </a>
+        </div>
 
         {/* Mobile menu button */}
         <button
@@ -100,22 +124,29 @@ export default function Navbar() {
             className="md:hidden bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800"
           >
             <ul className="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
-              {NAV_LINKS.map(({ label, href }) => (
+              {NAV_HREFS.map((href, i) => (
                 <li key={href}>
                   <button
                     onClick={() => handleNav(href)}
                     className="w-full text-left px-4 py-3 text-sm text-zinc-300 hover:text-white hover:bg-zinc-800/60 rounded-lg transition-all"
                   >
-                    {label}
+                    {navLabels[i]}
                   </button>
                 </li>
               ))}
-              <li className="pt-2">
+              <li className="pt-2 flex gap-2">
+                <button
+                  onClick={toggleLanguage}
+                  className="flex-1 flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium transition-colors"
+                >
+                  <span>{language === 'en' ? '🇭🇷' : '🇬🇧'}</span>
+                  <span>{language === 'en' ? 'HR' : 'EN'}</span>
+                </button>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="block text-center px-4 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-colors"
+                  className="flex-1 block text-center px-4 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-medium transition-colors"
                 >
-                  Hire me
+                  {t.nav.hireMe}
                 </a>
               </li>
             </ul>

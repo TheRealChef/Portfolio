@@ -2,6 +2,7 @@ import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
 import { useGitLabProjects } from '../hooks/useGitLabProjects'
 import { SITE } from '../config'
+import { useLanguage } from '../context/LanguageContext'
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
@@ -25,14 +26,15 @@ function SkeletonCard() {
 
 export default function Projects() {
   const { projects, loading, error } = useGitLabProjects()
+  const { t } = useLanguage()
 
   return (
     <section id="projects" className="py-28 px-6 bg-zinc-900/30">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="Projects"
-          title="What I've built"
-          description="Public projects from my GitLab. Each one represents a problem I found worth solving."
+          label={t.projects.label}
+          title={t.projects.title}
+          description={t.projects.description}
         />
 
         {loading && (
@@ -49,7 +51,7 @@ export default function Projects() {
                 {error}
               </div>
               <p className="text-zinc-500 text-sm mb-6">
-                Open <code className="text-zinc-400 bg-zinc-800 px-1.5 py-0.5 rounded">src/config.ts</code> and set your GitLab username.
+                {t.projects.configNote}
               </p>
               <a
                 href={SITE.gitlab}
@@ -57,7 +59,7 @@ export default function Projects() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white text-sm font-medium transition-all"
               >
-                View GitLab profile
+                {t.projects.viewGitLab}
               </a>
             </div>
           </FadeIn>
@@ -66,7 +68,7 @@ export default function Projects() {
         {!loading && !error && projects.length === 0 && (
           <FadeIn>
             <div className="text-center py-16 text-zinc-500">
-              No public projects found.
+              {t.projects.noProjects}
             </div>
           </FadeIn>
         )}
@@ -92,7 +94,7 @@ export default function Projects() {
                   </div>
 
                   <p className="text-zinc-500 text-sm leading-relaxed mb-5 line-clamp-2 min-h-[2.5rem]">
-                    {project.description || 'No description provided.'}
+                    {project.description || t.projects.noDescription}
                   </p>
 
                   {project.topics.length > 0 && (

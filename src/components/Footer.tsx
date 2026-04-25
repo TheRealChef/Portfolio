@@ -1,7 +1,9 @@
 import { SITE } from '../config'
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { t } = useLanguage()
 
   return (
     <footer className="border-t border-zinc-800/60 py-8 px-6">
@@ -13,7 +15,7 @@ export default function Footer() {
           <span>{SITE.name}</span>
         </div>
 
-        <p>© {year} — Built with React & Tailwind</p>
+        <p>© {year} — {t.footer.builtWith}</p>
 
         <div className="flex items-center gap-4">
           <a href={`mailto:${SITE.email}`} className="hover:text-zinc-300 transition-colors">

@@ -1,39 +1,18 @@
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
-
-const EDUCATION = [
-  {
-    degree: 'Computer Technician',
-    subtitle: 'Tehničar za računalstvo',
-    institution: 'Srednja škola Đurđevac',
-    location: 'Đurđevac, Croatia',
-    period: '2014 — 2018',
-    status: 'completed' as const,
-    description:
-      'Four-year technical programme covering computer hardware, software development, networking, and IT systems. Built the foundational knowledge that shaped my path into professional software development.',
-    highlights: ['Programming fundamentals', 'Computer networks', 'Hardware & systems', 'Database basics'],
-  },
-  {
-    degree: 'Bachelor of Computing — Programmer',
-    subtitle: 'Sveučilišni prijediplomski studij',
-    institution: 'Veleučilište u Bjelovaru',
-    location: 'Bjelovar, Croatia',
-    period: '2018 — 2022',
-    status: 'incomplete' as const,
-    description:
-      'Started a programming degree immediately after high school. Left the programme in 2022 to focus full-time on my career at Axess Cro — a deliberate trade of the classroom for real-world engineering on a production system.',
-    highlights: ['Algorithms & data structures', 'Object-oriented programming', 'Software engineering', 'Web development'],
-  },
-]
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Education() {
+  const { t } = useLanguage()
+  const EDUCATION = t.education.items
+
   return (
     <section id="education" className="py-28 px-6 bg-zinc-900/30">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="Education"
-          title="Academic background"
-          description="A technical foundation built in the classroom, then sharpened in production."
+          label={t.education.label}
+          title={t.education.title}
+          description={t.education.description}
         />
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -45,7 +24,7 @@ export default function Education() {
                   <div className="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
                     {item.status === 'completed' ? <DiplomaIcon /> : <BookIcon />}
                   </div>
-                  <StatusBadge status={item.status} />
+                  <StatusBadge status={item.status} completed={t.education.completed} leftForCareer={t.education.leftForCareer} />
                 </div>
 
                 {/* Title */}
@@ -84,19 +63,19 @@ export default function Education() {
   )
 }
 
-function StatusBadge({ status }: { status: 'completed' | 'incomplete' }) {
+function StatusBadge({ status, completed, leftForCareer }: { status: 'completed' | 'incomplete'; completed: string; leftForCareer: string }) {
   if (status === 'completed') {
     return (
       <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-        Completed
+        {completed}
       </span>
     )
   }
   return (
     <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-500 text-xs font-medium">
       <span className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
-      Left for career
+      {leftForCareer}
     </span>
   )
 }

@@ -1,39 +1,42 @@
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
 import { SITE } from '../config'
-
-const LINKS = [
-  {
-    label: 'Email',
-    value: SITE.email,
-    href: `mailto:${SITE.email}`,
-    icon: <EnvelopeIcon />,
-    description: 'Best for project enquiries',
-  },
-  {
-    label: 'GitLab',
-    value: 'gitlab.com/' + SITE.gitlab.split('/').slice(-1)[0],
-    href: SITE.gitlab,
-    icon: <GitLabIcon />,
-    description: 'Browse my open-source work',
-  },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/hrvoje-kuhar',
-    href: SITE.linkedin,
-    icon: <LinkedInIcon />,
-    description: 'Let\'s connect professionally',
-  },
-]
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Contact() {
+  const { t } = useLanguage()
+
+  const LINKS = [
+    {
+      label: 'Email',
+      value: SITE.email,
+      href: `mailto:${SITE.email}`,
+      icon: <EnvelopeIcon />,
+      description: t.contact.emailDesc,
+    },
+    {
+      label: 'GitLab',
+      value: 'gitlab.com/' + SITE.gitlab.split('/').slice(-1)[0],
+      href: SITE.gitlab,
+      icon: <GitLabIcon />,
+      description: t.contact.gitlabDesc,
+    },
+    {
+      label: 'LinkedIn',
+      value: 'linkedin.com/in/hrvoje-kuhar',
+      href: SITE.linkedin,
+      icon: <LinkedInIcon />,
+      description: t.contact.linkedinDesc,
+    },
+  ]
+
   return (
     <section id="contact" className="py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="Contact"
-          title="Let's work together"
-          description="Have a project in mind or just want to say hello? I'm always open to interesting conversations."
+          label={t.contact.label}
+          title={t.contact.title}
+          description={t.contact.description}
         />
 
         <div className="grid md:grid-cols-3 gap-5 mb-10">
@@ -63,7 +66,7 @@ export default function Contact() {
               className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold transition-all duration-150 hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5"
             >
               <EnvelopeIcon />
-              Send me an email
+              {t.contact.sendEmail}
             </a>
           </div>
         </FadeIn>

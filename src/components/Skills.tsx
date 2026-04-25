@@ -1,6 +1,7 @@
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
 import type { SkillGroup } from '../types'
+import { useLanguage } from '../context/LanguageContext'
 
 const SKILL_GROUPS: SkillGroup[] = [
   {
@@ -36,13 +37,15 @@ const BADGE_COLORS: Record<string, string> = {
 }
 
 export default function Skills() {
+  const { t } = useLanguage()
+
   return (
     <section id="skills" className="py-28 px-6 bg-zinc-900/30">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="Skills"
-          title="Technology stack"
-          description="Tools and technologies I use day-to-day across the full stack."
+          label={t.skills.label}
+          title={t.skills.title}
+          description={t.skills.description}
         />
 
         <div className="grid sm:grid-cols-2 gap-6">
@@ -50,7 +53,7 @@ export default function Skills() {
             <FadeIn key={group.category} delay={groupIdx * 0.08}>
               <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 h-full hover:border-zinc-700 transition-colors">
                 <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r border text-sm font-medium mb-5 ${CATEGORY_COLORS[group.category]}`}>
-                  {group.category}
+                  {t.skills.categories[group.category as keyof typeof t.skills.categories] ?? group.category}
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {group.skills.map((skill) => (

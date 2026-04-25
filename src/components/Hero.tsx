@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion'
 import { SITE } from '../config'
+import { useLanguage } from '../context/LanguageContext'
 
 const TECH_TAGS = ['.NET', 'Angular', 'Node.js', 'TypeScript', 'SQL', 'C#']
 
 export default function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background */}
@@ -23,7 +26,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-sm font-medium mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          Available for new opportunities
+          {t.hero.available}
         </motion.div>
 
         {/* Name */}
@@ -44,9 +47,9 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.35 }}
           className="flex items-center justify-center gap-2 text-xl md:text-2xl text-zinc-400 font-medium mb-4"
         >
-          <span>{SITE.role}</span>
+          <span>{t.hero.role}</span>
           <span className="text-zinc-700">·</span>
-          <span className="text-zinc-500">{SITE.location}</span>
+          <span className="text-zinc-500">{t.hero.location}</span>
         </motion.div>
 
         {/* Tagline */}
@@ -56,7 +59,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.45 }}
           className="text-zinc-500 text-lg max-w-xl mx-auto mb-10"
         >
-          {SITE.tagline}
+          {t.hero.tagline}
         </motion.p>
 
         {/* CTA Buttons */}
@@ -70,13 +73,13 @@ export default function Hero() {
             onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
             className="px-6 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold transition-all duration-150 hover:shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-0.5"
           >
-            View Projects
+            {t.hero.viewProjects}
           </button>
           <button
             onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
             className="px-6 py-3 rounded-xl border border-zinc-700 hover:border-zinc-500 text-zinc-300 hover:text-white font-semibold transition-all duration-150 hover:-translate-y-0.5"
           >
-            Get in Touch
+            {t.hero.getInTouch}
           </button>
           <a
             href={SITE.gitlab}
@@ -116,7 +119,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 1.2 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-zinc-600 text-xs"
         >
-          <span>scroll</span>
+          <span>{t.hero.scroll}</span>
           <motion.div
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}

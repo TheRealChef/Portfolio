@@ -1,40 +1,18 @@
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
-import type { ExperienceItem } from '../types'
-
-const EXPERIENCE: ExperienceItem[] = [
-  {
-    title: 'Full-Stack Developer',
-    company: 'Axess Cro',
-    period: '2022 — Present',
-    description: [
-      'Core developer on CLICS, an enterprise ASP.NET MVC administrator web application used across the business.',
-      'Designed and built an in-house invoicing module integrated end-to-end into the platform.',
-      'Architected a centralised cancellation module for web orders, consolidating previously scattered workflows into a single, reliable system.',
-      'Implemented French and German fiscalization — navigating country-specific legal requirements and integrating compliance logic into the existing .NET stack.',
-    ],
-    tech: ['ASP.NET MVC', 'C#', 'SQL Server', 'Angular', 'TypeScript', 'Node.js', 'T-SQL'],
-  },
-  {
-    title: 'Intern',
-    company: 'Axess Cro',
-    period: 'Internship — 2022',
-    description: [
-      'Completed a full-stack internship that led directly to a permanent role on the team.',
-      'Gained hands-on experience with the CLICS platform, the .NET/SQL stack, and real-world enterprise development workflows.',
-    ],
-    tech: ['ASP.NET MVC', 'C#', 'SQL Server', 'JavaScript', 'HTML/CSS'],
-  },
-]
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Experience() {
+  const { t } = useLanguage()
+  const EXPERIENCE = t.experience.items
+
   return (
     <section id="experience" className="py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="Experience"
-          title="Work history"
-          description="From intern to full-stack developer — the journey so far."
+          label={t.experience.label}
+          title={t.experience.title}
+          description={t.experience.description}
         />
 
         <div className="relative">

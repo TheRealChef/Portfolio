@@ -1,80 +1,42 @@
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
 import { SITE } from '../config'
+import { useLanguage } from '../context/LanguageContext'
 
-const STATS = [
-  { value: '4+', label: 'Years Experience' },
-  { value: 'CLICS', label: 'Main Platform' },
-  { value: '3', label: 'Core Stacks' },
-  { value: '2', label: 'Fiscal Markets' },
-]
-
-const LANGUAGES = [
-  {
-    name: 'Croatian',
-    level: 'Native',
-    flag: '🇭🇷',
-    description: 'Mother tongue',
-  },
-  {
-    name: 'English',
-    level: 'Native-level',
-    flag: '🇬🇧',
-    description: 'Speak & write fluently',
-  },
-  {
-    name: 'German',
-    level: 'Native-level',
-    flag: '🇩🇪',
-    description: 'Speak & write fluently',
-  },
-]
+const STATS_VALUES = ['4+', 'CLICS', '3', '2']
 
 export default function About() {
+  const { t } = useLanguage()
+
+  const STATS = [
+    { value: STATS_VALUES[0], label: t.about.stats.yearsExp },
+    { value: STATS_VALUES[1], label: t.about.stats.mainPlatform },
+    { value: STATS_VALUES[2], label: t.about.stats.coreStacks },
+    { value: STATS_VALUES[3], label: t.about.stats.fiscalMarkets },
+  ]
+
   return (
     <section id="about" className="py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="About me"
-          title="The person behind the code"
+          label={t.about.label}
+          title={t.about.title}
         />
 
         <div className="grid md:grid-cols-2 gap-12 items-center mb-10">
           {/* Text */}
           <div className="space-y-5">
             <FadeIn direction="left">
-              <p className="text-zinc-300 leading-relaxed text-lg">
-                I'm <span className="text-zinc-100 font-semibold">{SITE.name}</span>, a full-stack
-                developer based in {SITE.location}. I started my career through an internship at{' '}
-                <span className="text-zinc-100 font-semibold">Axess Cro</span> and have been a
-                full-time member of their team since 2022.
-              </p>
+              <p className="text-zinc-300 leading-relaxed text-lg" dangerouslySetInnerHTML={{ __html: t.about.bio1.replace('<strong>', '<span class="text-zinc-100 font-semibold">').replace(/<\/strong>/g, '</span>').replace(/<strong>/g, '<span class="text-zinc-100 font-semibold">') }} />
             </FadeIn>
             <FadeIn direction="left" delay={0.1}>
-              <p className="text-zinc-400 leading-relaxed">
-                My day-to-day work revolves around{' '}
-                <span className="text-zinc-300">CLICS</span>, an enterprise{' '}
-                <span className="text-zinc-300">ASP.NET MVC</span> administrator web application.
-                Over the years I've taken ownership of significant features — from a fully in-house
-                invoicing module to a centralised cancellation system for web orders.
-              </p>
+              <p className="text-zinc-400 leading-relaxed" dangerouslySetInnerHTML={{ __html: t.about.bio2.replace(/<strong>/g, '<span class="text-zinc-300">').replace(/<\/strong>/g, '</span>') }} />
             </FadeIn>
             <FadeIn direction="left" delay={0.2}>
-              <p className="text-zinc-400 leading-relaxed">
-                I also led the implementation of{' '}
-                <span className="text-zinc-300">French and German fiscalization</span>, navigating
-                country-specific compliance requirements end-to-end. Whether it's a complex SQL
-                query, an Angular component, or a Node.js service, I care about shipping things
-                that are correct, maintainable, and built to last.
-              </p>
+              <p className="text-zinc-400 leading-relaxed" dangerouslySetInnerHTML={{ __html: t.about.bio3.replace(/<strong>/g, '<span class="text-zinc-300">').replace(/<\/strong>/g, '</span>') }} />
             </FadeIn>
             <FadeIn direction="left" delay={0.25}>
-              <p className="text-zinc-400 leading-relaxed">
-                I place a strong emphasis on{' '}
-                <span className="text-zinc-300">documentation</span> — before writing a line of
-                code I produce detailed development plans, structured notes, and reference documents
-                that outlive the implementation and keep the team aligned long after delivery.
-              </p>
+              <p className="text-zinc-400 leading-relaxed" dangerouslySetInnerHTML={{ __html: t.about.bio4.replace(/<strong>/g, '<span class="text-zinc-300">').replace(/<\/strong>/g, '</span>') }} />
             </FadeIn>
             <FadeIn direction="left" delay={0.3}>
               <div className="flex flex-wrap gap-3 pt-2">
@@ -116,10 +78,10 @@ export default function About() {
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
             <div className="flex items-center gap-2 mb-5">
               <LanguageIcon />
-              <p className="text-zinc-400 text-sm font-medium">Languages</p>
+              <p className="text-zinc-400 text-sm font-medium">{t.about.languagesLabel}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {LANGUAGES.map(({ name, level, flag, description }) => (
+              {t.about.languagesList.map(({ name, level, flag, description }) => (
                 <div
                   key={name}
                   className="flex items-center gap-4 p-4 rounded-xl bg-zinc-800/50 border border-zinc-800 hover:border-zinc-700 transition-colors"

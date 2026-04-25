@@ -1,21 +1,25 @@
 import { FadeIn } from './ui/FadeIn'
 import { SectionHeader } from './ui/SectionHeader'
-
-const INTERESTS = [
-  { label: 'Gaming', icon: <GamepadIcon /> },
-  { label: 'Photography', icon: <CameraIcon /> },
-  { label: 'Music', icon: <MusicIcon /> },
-  { label: 'Graphic Design', icon: <PenIcon /> },
-]
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Personal() {
+  const { t } = useLanguage()
+  const p = t.personal
+
+  const INTERESTS = [
+    { label: p.interests[0], icon: <GamepadIcon /> },
+    { label: p.interests[1], icon: <CameraIcon /> },
+    { label: p.interests[2], icon: <MusicIcon /> },
+    { label: p.interests[3], icon: <PenIcon /> },
+  ]
+
   return (
     <section id="personal" className="py-28 px-6">
       <div className="max-w-6xl mx-auto">
         <SectionHeader
-          label="Personal"
-          title="Beyond the code"
-          description="The commitments and passions that shape who I am outside of work."
+          label={p.label}
+          title={p.title}
+          description={p.description}
         />
 
         {/* Featured cards */}
@@ -33,25 +37,21 @@ export default function Personal() {
                     <FlameIcon />
                   </div>
                   <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium">
-                    10+ years of service
+                    {p.firefighter.badge}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-zinc-100 mb-1">Volunteer Firefighter</h3>
-                <p className="text-amber-400 text-sm font-medium mb-4">Officially active since 2014</p>
+                <h3 className="text-xl font-bold text-zinc-100 mb-1">{p.firefighter.title}</h3>
+                <p className="text-amber-400 text-sm font-medium mb-4">{p.firefighter.subtitle}</p>
 
                 <p className="text-zinc-400 leading-relaxed mb-6">
-                  My connection to firefighting started long before 2014 — I joined the{' '}
-                  <span className="text-zinc-300">junior firefighting programme at age 6</span> and
-                  never left. Over the years I've progressed through the ranks, earned multiple{' '}
-                  <span className="text-zinc-300">accolades and titles</span>, and built a deep sense
-                  of discipline and teamwork that carries directly into how I approach my professional work.
+                  {p.firefighter.description}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
-                  <Stat value="Since age 6" label="Junior programme" color="amber" />
-                  <Stat value="2014" label="Official volunteer" color="amber" />
-                  <Stat value="Multiple" label="Accolades & titles" color="amber" />
+                  <Stat value={p.firefighter.stat1Value} label={p.firefighter.stat1Label} color="amber" />
+                  <Stat value={p.firefighter.stat2Value} label={p.firefighter.stat2Label} color="amber" />
+                  <Stat value={p.firefighter.stat3Value} label={p.firefighter.stat3Label} color="amber" />
                 </div>
               </div>
             </div>
@@ -68,23 +68,20 @@ export default function Personal() {
                     <SoccerIcon />
                   </div>
                   <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
-                    20+ years
+                    {p.football.badge}
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-zinc-100 mb-1">Football</h3>
-                <p className="text-emerald-400 text-sm font-medium mb-4">Playing since age 6</p>
+                <h3 className="text-xl font-bold text-zinc-100 mb-1">{p.football.title}</h3>
+                <p className="text-emerald-400 text-sm font-medium mb-4">{p.football.subtitle}</p>
 
                 <p className="text-zinc-400 leading-relaxed mb-6">
-                  Football has been a constant in my life since childhood. Two decades on the
-                  pitch have taught me more about{' '}
-                  <span className="text-zinc-300">teamwork, communication under pressure,</span> and
-                  reading a situation quickly than any classroom could — skills I lean on every day as a developer.
+                  {p.football.description}
                 </p>
 
                 <div className="flex flex-wrap gap-3">
-                  <Stat value="Since age 6" label="Lifelong player" color="emerald" />
-                  <Stat value="20+" label="Years on the pitch" color="emerald" />
+                  <Stat value={p.football.stat1Value} label={p.football.stat1Label} color="emerald" />
+                  <Stat value={p.football.stat2Value} label={p.football.stat2Label} color="emerald" />
                 </div>
               </div>
             </div>
@@ -94,7 +91,7 @@ export default function Personal() {
         {/* Interests row */}
         <FadeIn delay={0.15}>
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-            <p className="text-zinc-500 text-sm font-medium mb-5 uppercase tracking-wider">Other interests</p>
+            <p className="text-zinc-500 text-sm font-medium mb-5 uppercase tracking-wider">{p.otherInterests}</p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {INTERESTS.map(({ label, icon }) => (
                 <div

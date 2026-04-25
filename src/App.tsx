@@ -8,22 +8,25 @@ import Education from './components/Education'
 import Personal from './components/Personal'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import { LanguageProvider } from './context/LanguageContext'
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-zinc-950">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Education />
-        <Projects />
-        <Personal />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="min-h-screen bg-zinc-950">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Education />
+          <Projects />
+          <Personal />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   )
 }
