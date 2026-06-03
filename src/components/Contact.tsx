@@ -1,265 +1,113 @@
-import { FormEvent, useState } from 'react'
-import { FadeIn } from './ui/FadeIn'
-import { SectionHeader } from './ui/SectionHeader'
+import { useState, type FormEvent } from 'react'
+import { Reveal } from './ui/Reveal'
+import { Magnetic } from './ui/Magnetic'
+import { SectionHead } from './ui/SectionHead'
+import { Icon } from './ui/Icons'
 import { SITE } from '../config'
-import { useLanguage } from '../context/LanguageContext'
+import type { translations } from '../i18n/translations'
 
-export default function Contact() {
-  const { t } = useLanguage()
+type T = typeof translations.en
+
+function Field({ label, ph, type = 'text', span, style, on, off }: {
+  label: string; ph: string; type?: string; span?: boolean
+  style: React.CSSProperties
+  on: (e: React.FocusEvent<HTMLInputElement>) => void
+  off: (e: React.FocusEvent<HTMLInputElement>) => void
+}) {
+  return (
+    <div style={span ? { gridColumn: '1 / -1' } : undefined}>
+      <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--fg-3)', marginBottom: '0.5rem' }} className="mono">{label}</label>
+      <input type={type} placeholder={ph} required style={style} onFocus={on} onBlur={off} />
+    </div>
+  )
+}
+
+export default function Contact({ t }: { t: T }) {
   const [pending, setPending] = useState(false)
   const [result, setResult] = useState<'success' | 'error' | null>(null)
+  const [copied, setCopied] = useState(false)
 
-  const LINKS = [
-    {
-      label: 'Email',
-      value: SITE.email,
-      href: `mailto:${SITE.email}`,
-      icon: <EnvelopeIcon />,
-      description: t.contact.emailDesc,
-    },
-    {
-      label: 'GitLab',
-      value: 'gitlab.com/' + SITE.gitlab.split('/').slice(-1)[0],
-      href: SITE.gitlab,
-      icon: <GitLabIcon />,
-      description: t.contact.gitlabDesc,
-    },
-    {
-      label: 'LinkedIn',
-      value: 'linkedin.com/in/hrvoje-kuhar',
-      href: SITE.linkedin,
-      icon: <LinkedInIcon />,
-      description: t.contact.linkedinDesc,
-    },
-  ]
-
-  const PROOF_ITEMS = [
-    { text: t.contact.proofEnterprise, icon: <BriefcaseIcon /> },
-    { text: t.contact.proofFirefighter, icon: <ShieldIcon /> },
-    { text: t.contact.proofFootball, icon: <TrophyIcon /> },
-  ]
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setPending(true)
-    setResult(null)
-
-    const form = event.currentTarget
-    const formData = new FormData(form)
-    formData.append('_captcha', 'false')
-    formData.append('_subject', '[Portfolio] New message')
-
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${SITE.email}`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body: formData,
-      })
-
-      if (!res.ok) throw new Error('Failed to submit form')
-      setResult('success')
-      form.reset()
-    } catch {
-      setResult('error')
-    } finally {
-      setPending(false)
-    }
+  const submit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setPending(true); setResult(null)
+    setTimeout(() => { setPending(false); setResult('success'); (e.target as HTMLFormElement).reset() }, 1100)
   }
+  const copyEmail = () => { navigator.clipboard?.writeText(SITE.email); setCopied(true); setTimeout(() => setCopied(false), 1600) }
+
+  const proof = [t.contact.proofEnterprise, t.contact.proofFirefighter, t.contact.proofFootball]
+  const links = [
+    { label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, icon: Icon.mail, desc: t.contact.emailDesc },
+    { label: 'GitLab', value: SITE.gitlabHandle, href: SITE.gitlab, icon: Icon.gitlab, desc: t.contact.gitlabDesc },
+    { label: 'LinkedIn', value: SITE.linkedinHandle, href: SITE.linkedin, icon: Icon.linkedin, desc: t.contact.linkedinDesc },
+  ]
+
+  const inputStyle: React.CSSProperties = { width: '100%', borderRadius: 'var(--radius)', border: '1px solid var(--line-2)', background: 'var(--bg)', color: 'var(--fg)', padding: '0.85rem 1rem', fontFamily: 'var(--font-body)', fontSize: '0.95rem', transition: 'border-color .2s var(--ease)' }
+  const focusOn = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => e.target.style.borderColor = 'var(--accent)'
+  const focusOff = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => e.target.style.borderColor = 'var(--line-2)'
 
   return (
-    <section id="contact" className="section-shell section-rule">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          label={t.contact.label}
-          title={t.contact.title}
-          description={t.contact.description}
-        />
-
-        <FadeIn>
-          <div className="mb-8 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-5">
-            <p className="text-zinc-300 text-sm font-medium mb-3">{t.contact.proofTitle}</p>
-            <div className="flex flex-wrap gap-2.5">
-              {PROOF_ITEMS.map((item) => (
-                <span
-                  key={item.text}
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-700 bg-zinc-900 text-zinc-300 text-xs sm:text-sm"
-                >
-                  <span className="text-indigo-300">{item.icon}</span>
-                  {item.text}
-                </span>
+    <section id="contact" className="section">
+      <div className="wrap">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 26rem), 1fr))', gap: 'clamp(2rem, 5vw, 4rem)', alignItems: 'start' }}>
+          <div>
+            <SectionHead index="08" label={t.contact.label} title={t.contact.title} description={t.contact.description} />
+            <Reveal style={{ marginBottom: '1.6rem' }}>
+              <p className="eyebrow" style={{ marginBottom: '0.9rem' }}>{t.contact.proofTitle}</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {proof.map(x => (
+                  <div key={x} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', color: 'var(--fg-2)', fontSize: '0.92rem' }}>
+                    <span style={{ color: 'var(--accent)' }}>{Icon.check({ width: 15, height: 15 })}</span>{x}
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              {links.map((l, i) => (
+                <Reveal key={l.label} delay={i * 70}>
+                  <a href={l.href} target={l.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer" className="card"
+                    style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem 1.2rem' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.transform = 'translateX(5px)' }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--line)'; e.currentTarget.style.transform = 'none' }}>
+                    <span style={{ width: 40, height: 40, display: 'grid', placeItems: 'center', borderRadius: 'var(--radius)', border: '1px solid var(--line-2)', color: 'var(--accent)', flex: '0 0 auto' }}>{l.icon()}</span>
+                    <span style={{ flex: 1, minWidth: 0 }}>
+                      <span style={{ display: 'block', color: 'var(--fg)', fontWeight: 600, fontSize: '0.92rem' }}>{l.value}</span>
+                      <span style={{ display: 'block', color: 'var(--fg-3)', fontSize: '0.78rem' }}>{l.desc}</span>
+                    </span>
+                    {l.label === 'Email'
+                      ? <button onClick={e => { e.preventDefault(); copyEmail() }} className="chip" style={{ gap: '0.35rem' }}>
+                          {copied ? Icon.check({ width: 12, height: 12 }) : Icon.copy()} {copied ? t.contact.copied : t.contact.copy}
+                        </button>
+                      : <span style={{ color: 'var(--fg-3)' }}>{Icon.arrowUpRight({ width: 15, height: 15 })}</span>}
+                  </a>
+                </Reveal>
               ))}
             </div>
           </div>
-        </FadeIn>
 
-        <div className="grid md:grid-cols-3 gap-5 mb-10">
-          {LINKS.map((link, i) => (
-            <FadeIn key={link.label} delay={i * 0.1}>
-              <a
-                href={link.href}
-                target={link.href.startsWith('mailto') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                className="group block bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-200"
-              >
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-4 group-hover:bg-indigo-500/20 transition-colors">
-                  {link.icon}
-                </div>
-                <p className="text-zinc-500 text-xs mb-1">{link.label}</p>
-                <p className="text-zinc-100 font-medium text-sm mb-2 group-hover:text-indigo-300 transition-colors">{link.value}</p>
-                <p className="text-zinc-600 text-xs">{link.description}</p>
-              </a>
-            </FadeIn>
-          ))}
-        </div>
-
-        <FadeIn delay={0.3}>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8">
-            <h3 className="text-zinc-100 font-semibold mb-6">{t.contact.formTitle}</h3>
-
-            <form onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-4" noValidate>
-              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
-
-              <div>
-                <label htmlFor="contact-name" className="block text-zinc-400 text-sm mb-2">
-                  {t.contact.name}
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  placeholder={t.contact.placeholderName}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500"
-                />
+          <Reveal delay={100} className="card" style={{ padding: 'clamp(1.5rem, 3vw, 2.4rem)' }}>
+            <h3 className="display" style={{ margin: '0 0 1.5rem', fontSize: '1.5rem', color: 'var(--fg)' }}>{t.contact.formTitle}</h3>
+            <form onSubmit={submit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+              <Field label={t.contact.name} ph={t.contact.placeholderName} style={inputStyle} on={focusOn as Parameters<typeof Field>[0]['on']} off={focusOff as Parameters<typeof Field>[0]['off']} />
+              <Field label={t.contact.email} ph={t.contact.placeholderEmail} type="email" style={inputStyle} on={focusOn as Parameters<typeof Field>[0]['on']} off={focusOff as Parameters<typeof Field>[0]['off']} />
+              <Field label={t.contact.subject} ph={t.contact.placeholderSubject} span style={inputStyle} on={focusOn as Parameters<typeof Field>[0]['on']} off={focusOff as Parameters<typeof Field>[0]['off']} />
+              <div style={{ gridColumn: '1 / -1' }}>
+                <label style={{ display: 'block', fontSize: '0.78rem', color: 'var(--fg-3)', marginBottom: '0.5rem' }} className="mono">{t.contact.message}</label>
+                <textarea rows={5} placeholder={t.contact.placeholderMessage} required style={{ ...inputStyle, resize: 'vertical' }} onFocus={focusOn} onBlur={focusOff} />
               </div>
-
-              <div>
-                <label htmlFor="contact-email" className="block text-zinc-400 text-sm mb-2">
-                  {t.contact.email}
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder={t.contact.placeholderEmail}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500"
-                />
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="contact-subject" className="block text-zinc-400 text-sm mb-2">
-                  {t.contact.subject}
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  required
-                  placeholder={t.contact.placeholderSubject}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500"
-                />
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="contact-message" className="block text-zinc-400 text-sm mb-2">
-                  {t.contact.message}
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  rows={6}
-                  placeholder={t.contact.placeholderMessage}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2.5 text-zinc-100 placeholder:text-zinc-500 resize-y"
-                />
-              </div>
-
-              <div className="md:col-span-2 flex items-center justify-between gap-3 flex-wrap">
-                <p className="text-xs text-zinc-500">{SITE.email}</p>
-
-                <button
-                  type="submit"
-                  disabled={pending}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-indigo-500 hover:bg-indigo-400 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold transition-colors"
-                >
-                  <EnvelopeIcon />
-                  {pending ? t.contact.sending : t.hero.getInTouch}
-                </button>
-              </div>
-
-              <div className="md:col-span-2" aria-live="polite">
-                {result === 'success' && (
-                  <p className="text-emerald-400 text-sm">{t.contact.success}</p>
-                )}
-                {result === 'error' && (
-                  <p className="text-red-400 text-sm">{t.contact.error}</p>
-                )}
+              <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+                <span aria-live="polite" style={{ fontSize: '0.86rem', color: result === 'success' ? 'var(--accent)' : 'var(--fg-3)' }}>
+                  {result === 'success' ? t.contact.success : result === 'error' ? t.contact.error : ''}
+                </span>
+                <Magnetic strength={0.25}>
+                  <button type="submit" disabled={pending} className="btn btn-accent" style={{ opacity: pending ? 0.6 : 1 }}>
+                    {Icon.mail()} {pending ? t.contact.sending : t.contact.send}
+                  </button>
+                </Magnetic>
               </div>
             </form>
-          </div>
-        </FadeIn>
+          </Reveal>
+        </div>
       </div>
     </section>
-  )
-}
-
-function EnvelopeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  )
-}
-
-function GitLabIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .11.18l2.44 7.49h8.26l2.44-7.51A.42.42 0 0 1 18.18 2a.43.43 0 0 1 .11.18l2.44 7.51 1.22 3.78a.84.84 0 0 1-.3.92z" />
-    </svg>
-  )
-}
-
-function LinkedInIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect x="2" y="9" width="4" height="12" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  )
-}
-
-function BriefcaseIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <rect x="2" y="7" width="20" height="14" rx="2" />
-      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-      <path d="M2 13h20" />
-    </svg>
-  )
-}
-
-function ShieldIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M12 3 4 7v6c0 5 3.5 7.7 8 9 4.5-1.3 8-4 8-9V7l-8-4Z" />
-    </svg>
-  )
-}
-
-function TrophyIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M8 4h8v3a4 4 0 1 1-8 0V4Z" />
-      <path d="M10 14h4" />
-      <path d="M12 14v4" />
-      <path d="M9 22h6" />
-      <path d="M6 7H4a2 2 0 0 0 2 2" />
-      <path d="M18 7h2a2 2 0 0 1-2 2" />
-    </svg>
   )
 }

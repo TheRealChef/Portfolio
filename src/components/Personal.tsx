@@ -1,181 +1,64 @@
-import { FadeIn } from './ui/FadeIn'
-import { SectionHeader } from './ui/SectionHeader'
-import { useLanguage } from '../context/LanguageContext'
+import { Reveal } from './ui/Reveal'
+import { SectionHead } from './ui/SectionHead'
+import { Icon } from './ui/Icons'
+import { INTEREST_ICONS } from '../data'
+import type { translations } from '../i18n/translations'
 
-export default function Personal() {
-  const { t } = useLanguage()
+type T = typeof translations.en
+
+const interestIcons: Record<string, (p?: object) => JSX.Element> = {
+  gamepad: Icon.gamepad,
+  camera: Icon.camera,
+  music: Icon.music,
+  pen: Icon.pen,
+}
+
+export default function Personal({ t }: { t: T }) {
   const p = t.personal
-
-  const INTERESTS = [
-    { label: p.interests[0], icon: <GamepadIcon /> },
-    { label: p.interests[1], icon: <CameraIcon /> },
-    { label: p.interests[2], icon: <MusicIcon /> },
-    { label: p.interests[3], icon: <PenIcon /> },
+  const cards = [
+    { d: p.firefighter, icon: Icon.flame },
+    { d: p.football, icon: Icon.ball },
   ]
 
   return (
-    <section id="personal" className="section-shell section-rule">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          label={p.label}
-          title={p.title}
-          description={p.description}
-        />
-
-        {/* Featured cards */}
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
-
-          {/* Firefighter — hero card */}
-          <FadeIn direction="left">
-            <div className="relative bg-zinc-900 border border-amber-500/20 rounded-2xl p-7 overflow-hidden h-full group hover:border-amber-500/40 transition-colors">
-              {/* Glow */}
-              <div className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl opacity-10 bg-amber-500 pointer-events-none" />
-
-              <div className="relative">
-                <div className="flex items-start justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                    <FlameIcon />
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-medium">
-                    {p.firefighter.badge}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-zinc-100 mb-1">{p.firefighter.title}</h3>
-                <p className="text-amber-400 text-sm font-medium mb-4">{p.firefighter.subtitle}</p>
-
-                <p className="text-zinc-400 leading-relaxed mb-6">
-                  {p.firefighter.description}
-                </p>
-
-                <div className="flex flex-wrap gap-3">
-                  <Stat value={p.firefighter.stat1Value} label={p.firefighter.stat1Label} color="amber" />
-                  <Stat value={p.firefighter.stat2Value} label={p.firefighter.stat2Label} color="amber" />
-                  <Stat value={p.firefighter.stat3Value} label={p.firefighter.stat3Label} color="amber" />
-                </div>
+    <section id="personal" className="section" style={{ background: 'var(--bg-2)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+      <div className="wrap">
+        <SectionHead index="07" label={p.label} title={p.title} description={p.description} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 24rem), 1fr))', gap: '1.2rem', marginBottom: '1.2rem' }}>
+          {cards.map(({ d, icon }, i) => (
+            <Reveal key={i} delay={i * 90} className="card" style={{ padding: 'clamp(1.6rem, 3vw, 2.2rem)', position: 'relative', overflow: 'hidden' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.2rem' }}>
+                <div style={{ width: 48, height: 48, display: 'grid', placeItems: 'center', borderRadius: 'var(--radius)', border: '1px solid var(--line-2)', color: 'var(--accent)', background: 'var(--accent-soft)' }}>{icon()}</div>
+                <span className="chip" style={{ borderColor: 'color-mix(in oklab, var(--accent) 40%, var(--line-2))', color: 'var(--accent)' }}>{d.badge}</span>
               </div>
-            </div>
-          </FadeIn>
-
-          {/* Soccer */}
-          <FadeIn direction="right">
-            <div className="relative bg-zinc-900 border border-emerald-500/20 rounded-2xl p-7 overflow-hidden h-full group hover:border-emerald-500/40 transition-colors">
-              <div className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl opacity-10 bg-emerald-500 pointer-events-none" />
-
-              <div className="relative">
-                <div className="flex items-start justify-between mb-5">
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-                    <SoccerIcon />
+              <h3 className="display" style={{ margin: 0, fontSize: '1.6rem', color: 'var(--fg)' }}>{d.title}</h3>
+              <p className="mono" style={{ margin: '0.3rem 0 1rem', fontSize: '0.8rem', color: 'var(--accent)' }}>{d.subtitle}</p>
+              <p style={{ margin: '0 0 1.4rem', color: 'var(--fg-2)', fontSize: '0.94rem', lineHeight: 1.65 }}>{d.description}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
+                {d.stats.map(([v, l], j) => (
+                  <div key={j} style={{ padding: '0.6rem 0.9rem', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--bg-3)' }}>
+                    <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--fg)' }}>{v}</div>
+                    <div className="mono" style={{ fontSize: '0.66rem', color: 'var(--fg-3)' }}>{l}</div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
-                    {p.football.badge}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-zinc-100 mb-1">{p.football.title}</h3>
-                <p className="text-emerald-400 text-sm font-medium mb-4">{p.football.subtitle}</p>
-
-                <p className="text-zinc-400 leading-relaxed mb-6">
-                  {p.football.description}
-                </p>
-
-                <div className="flex flex-wrap gap-3">
-                  <Stat value={p.football.stat1Value} label={p.football.stat1Label} color="emerald" />
-                  <Stat value={p.football.stat2Value} label={p.football.stat2Label} color="emerald" />
-                </div>
+                ))}
               </div>
-            </div>
-          </FadeIn>
+            </Reveal>
+          ))}
         </div>
-
-        {/* Interests row */}
-        <FadeIn delay={0.15}>
-          <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-            <p className="text-zinc-500 text-sm font-medium mb-5 uppercase tracking-wider">{p.otherInterests}</p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {INTERESTS.map(({ label, icon }) => (
-                <div
-                  key={label}
-                  className="flex flex-col items-center gap-3 p-4 rounded-xl bg-zinc-800/50 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-800 transition-all duration-150 group"
-                >
-                  <span className="text-indigo-400 group-hover:scale-110 transition-transform duration-150">
-                    {icon}
-                  </span>
-                  <span className="text-zinc-300 text-sm font-medium">{label}</span>
-                </div>
-              ))}
-            </div>
+        <Reveal delay={120} className="card" style={{ padding: 'clamp(1.4rem, 3vw, 2rem)' }}>
+          <p className="eyebrow" style={{ marginBottom: '1.3rem' }}>{p.otherInterests}</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(8rem, 1fr))', gap: '1rem' }}>
+            {p.interests.map((label, i) => (
+              <div key={label} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.7rem', padding: '1.3rem 0.5rem', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--bg-3)', color: 'var(--fg-2)', transition: 'all .2s var(--ease)' }}
+                onMouseEnter={e => { e.currentTarget.style.color = 'var(--fg)'; e.currentTarget.style.borderColor = 'var(--accent)' }}
+                onMouseLeave={e => { e.currentTarget.style.color = 'var(--fg-2)'; e.currentTarget.style.borderColor = 'var(--line)' }}>
+                <span style={{ color: 'var(--accent)' }}>{(interestIcons[INTEREST_ICONS[i]] || Icon.pen)()}</span>
+                <span style={{ fontSize: '0.88rem', fontWeight: 500 }}>{label}</span>
+              </div>
+            ))}
           </div>
-        </FadeIn>
+        </Reveal>
       </div>
     </section>
-  )
-}
-
-function Stat({ value, label, color }: { value: string; label: string; color: 'amber' | 'emerald' }) {
-  const cls = color === 'amber'
-    ? 'bg-amber-500/10 border-amber-500/20 text-amber-300'
-    : 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300'
-  return (
-    <div className={`px-3 py-2 rounded-lg border ${cls}`}>
-      <div className="text-sm font-semibold">{value}</div>
-      <div className="text-xs opacity-70">{label}</div>
-    </div>
-  )
-}
-
-function FlameIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-    </svg>
-  )
-}
-
-function SoccerIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-      <path d="M2 12h20" />
-    </svg>
-  )
-}
-
-function GamepadIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="6" y1="12" x2="10" y2="12" /><line x1="8" y1="10" x2="8" y2="14" />
-      <line x1="15" y1="13" x2="15.01" y2="13" /><line x1="18" y1="11" x2="18.01" y2="11" />
-      <rect x="2" y="6" width="20" height="12" rx="2" />
-    </svg>
-  )
-}
-
-function CameraIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-      <circle cx="12" cy="13" r="3" />
-    </svg>
-  )
-}
-
-function MusicIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 18V5l12-2v13" />
-      <circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
-    </svg>
-  )
-}
-
-function PenIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 19l7-7 3 3-7 7-3-3z" />
-      <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-      <path d="M2 2l7.586 7.586" /><circle cx="11" cy="11" r="2" />
-    </svg>
   )
 }

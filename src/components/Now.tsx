@@ -1,27 +1,26 @@
-import { FadeIn } from './ui/FadeIn'
-import { SectionHeader } from './ui/SectionHeader'
-import { useLanguage } from '../context/LanguageContext'
+import { Reveal } from './ui/Reveal'
+import { SectionHead } from './ui/SectionHead'
+import { Icon } from './ui/Icons'
+import type { translations } from '../i18n/translations'
 
-export default function Now() {
-  const { t } = useLanguage()
+type T = typeof translations.en
 
+const icons = [Icon.ship, Icon.layers, Icon.doc]
+
+export default function Now({ t }: { t: T }) {
   return (
-    <section id="now" className="section-shell section-rule bg-zinc-900/20">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          label={t.now.label}
-          title={t.now.title}
-          description={t.now.description}
-        />
-
-        <div className="grid md:grid-cols-3 gap-5">
-          {t.now.cards.map((card, i) => (
-            <FadeIn key={card.title} delay={i * 0.08}>
-              <article className="h-full rounded-2xl border border-zinc-800 bg-zinc-900 p-6 hover:border-zinc-700 transition-colors">
-                <h3 className="text-zinc-100 font-semibold mb-3">{card.title}</h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">{card.text}</p>
-              </article>
-            </FadeIn>
+    <section id="now" className="section">
+      <div className="wrap">
+        <SectionHead index="06" label={t.now.label} title={t.now.title} description={t.now.description} />
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 17rem), 1fr))', gap: '1.2rem' }}>
+          {t.now.cards.map((c, i) => (
+            <Reveal key={i} delay={i * 90} className="card" style={{ padding: 'clamp(1.5rem, 3vw, 2rem)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <div style={{ width: 44, height: 44, display: 'grid', placeItems: 'center', borderRadius: 'var(--radius)', border: '1px solid var(--line-2)', color: 'var(--accent)', background: 'var(--accent-soft)' }}>
+                {icons[i]()}
+              </div>
+              <h3 className="display" style={{ margin: 0, fontSize: '1.3rem', color: 'var(--fg)' }}>{c.title}</h3>
+              <p style={{ margin: 0, color: 'var(--fg-2)', fontSize: '0.94rem', lineHeight: 1.6 }}>{c.text}</p>
+            </Reveal>
           ))}
         </div>
       </div>

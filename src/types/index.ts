@@ -18,10 +18,21 @@ export interface SkillGroup {
   skills: string[]
 }
 
-export interface ExperienceItem {
-  title: string
-  company: string
-  period: string
-  description: string[]
-  tech: string[]
+export type Dir = 'mono' | 'quiet'
+export type AppTheme = 'dark' | 'light'
+export type Lang = 'en' | 'hr'
+
+export interface TweakState {
+  dir: Dir
+  theme: AppTheme
+  lang: Lang
+  accent: string
+  motion: boolean
+  textScale: number
+}
+
+export interface ProjectContent {
+  challenge: { en: string; hr: string }
+  solution: { en: string; hr: string }
+  highlights: { en: string[]; hr: string[] }
 }

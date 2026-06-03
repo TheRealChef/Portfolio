@@ -1,163 +1,118 @@
-import { FadeIn } from './ui/FadeIn'
-import { useGitLabProjects } from '../hooks/useGitLabProjects'
-import { useLanguage } from '../context/LanguageContext'
+import { Reveal } from './ui/Reveal'
+import { Icon } from './ui/Icons'
+import { PROJECT_CONTENT } from '../data'
+import { fmtDate } from '../utils'
+import type { GitLabProject } from '../types'
+import type { translations } from '../i18n/translations'
+import type { Lang } from '../types'
+
+type T = typeof translations.en
 
 interface CaseStudyProps {
   projectId: number
+  t: T
+  lang: Lang
+  projects: GitLabProject[]
+  loading: boolean
+  onBack: () => void
 }
 
-function formatDate(iso: string, language: 'en' | 'hr') {
-  const locale = language === 'hr' ? 'hr-HR' : 'en-GB'
-  return new Date(iso).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })
-}
-
-export default function CaseStudy({ projectId }: CaseStudyProps) {
-  const { projects, loading, error } = useGitLabProjects()
-  const { language, t } = useLanguage()
-
-  const project = projects.find((item) => item.id === projectId)
-
-  const highlights = project
-    ? [
-        project.topics.length > 0 ? project.topics.slice(0, 4).join(', ') : t.caseStudy.fallbackTopic,
-        project.default_branch ? `${t.caseStudy.defaultBranch}: ${project.default_branch}` : t.caseStudy.noBranch,
-        `${t.caseStudy.lastUpdated}: ${formatDate(project.last_activity_at, language)}`,
-      ]
-    : []
-
+function Meta({ icon, label, value }: { icon?: (p?: object) => JSX.Element; label: string; value: string | number }) {
   return (
-    <section className="section-shell">
-      <div className="max-w-4xl mx-auto">
-        <FadeIn>
-          <a
-            href="/#projects"
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 text-sm transition-all"
-          >
-            <BackIcon />
-            {t.caseStudy.backToProjects}
-          </a>
-        </FadeIn>
-
-        {loading && (
-          <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8 animate-pulse">
-            <div className="h-4 w-24 rounded bg-zinc-800 mb-3" />
-            <div className="h-8 w-3/4 rounded bg-zinc-800 mb-4" />
-            <div className="h-4 w-full rounded bg-zinc-800 mb-2" />
-            <div className="h-4 w-5/6 rounded bg-zinc-800" />
-          </div>
-        )}
-
-        {error && (
-          <FadeIn>
-            <div className="mt-8 rounded-2xl border border-red-500/20 bg-red-500/10 p-6 text-red-300 text-sm">
-              {error}
-            </div>
-          </FadeIn>
-        )}
-
-        {!loading && !error && !project && (
-          <FadeIn>
-            <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8">
-              <h1 className="text-2xl font-semibold text-zinc-100 mb-2">{t.caseStudy.notFoundTitle}</h1>
-              <p className="text-zinc-400">{t.caseStudy.notFoundText}</p>
-            </div>
-          </FadeIn>
-        )}
-
-        {!loading && !error && project && (
-          <>
-            <FadeIn delay={0.05}>
-              <article className="mt-8 rounded-2xl border border-zinc-800 bg-gradient-to-b from-zinc-900 to-zinc-900/40 p-8">
-                <p className="text-xs uppercase tracking-[0.2em] text-indigo-300/90 mb-3">{t.caseStudy.label}</p>
-                <h1 className="text-3xl sm:text-4xl font-semibold text-zinc-100 leading-tight mb-4">{project.name}</h1>
-                <p className="text-zinc-400 leading-relaxed max-w-3xl">
-                  {project.description || t.projects.noDescription}
-                </p>
-
-                <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-                  {project.star_count > 0 && <Tag>{t.caseStudy.stars}: {project.star_count}</Tag>}
-                  {project.forks_count > 0 && <Tag>{t.caseStudy.forks}: {project.forks_count}</Tag>}
-                  <Tag>{t.caseStudy.lastUpdated}: {formatDate(project.last_activity_at, language)}</Tag>
-                </div>
-              </article>
-            </FadeIn>
-
-            <div className="grid md:grid-cols-2 gap-5 mt-6">
-              <FadeIn delay={0.1}>
-                <Card title={t.caseStudy.challengeTitle}>
-                  <p className="text-zinc-400 text-sm leading-relaxed">{t.caseStudy.challengeText}</p>
-                </Card>
-              </FadeIn>
-
-              <FadeIn delay={0.14}>
-                <Card title={t.caseStudy.solutionTitle}>
-                  <p className="text-zinc-400 text-sm leading-relaxed">{t.caseStudy.solutionText}</p>
-                </Card>
-              </FadeIn>
-
-              <FadeIn delay={0.18}>
-                <Card title={t.caseStudy.highlightsTitle}>
-                  <ul className="space-y-2 text-sm text-zinc-300">
-                    {highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <span className="mt-1 w-1.5 h-1.5 rounded-full bg-indigo-400" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </FadeIn>
-
-              <FadeIn delay={0.22}>
-                <Card title={t.caseStudy.linksTitle}>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href={project.web_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-700 hover:border-zinc-500 text-zinc-200 hover:text-white text-sm transition-all"
-                    >
-                      {t.caseStudy.viewSource}
-                      <ExternalIcon />
-                    </a>
-                  </div>
-                </Card>
-              </FadeIn>
-            </div>
-          </>
-        )}
+    <div>
+      <div className="mono" style={{ fontSize: '0.68rem', color: 'var(--fg-3)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{label}</div>
+      <div style={{ fontSize: '0.92rem', color: 'var(--fg)', marginTop: '0.2rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+        {icon && icon({ width: 13, height: 13 })}{value}
       </div>
-    </section>
-  )
-}
-
-function Card({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="h-full rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6">
-      <h2 className="text-zinc-100 text-lg font-medium mb-3">{title}</h2>
-      {children}
     </div>
   )
 }
 
-function Tag({ children }: { children: React.ReactNode }) {
+function Placeholder({ label, ratio = '16 / 9' }: { label: string; ratio?: string }) {
   return (
-    <span className="px-2.5 py-1 rounded-md border border-zinc-700 bg-zinc-900 text-zinc-300">{children}</span>
+    <div style={{
+      aspectRatio: ratio, width: '100%', borderRadius: 'var(--radius)', overflow: 'hidden',
+      border: '1px solid var(--line)', position: 'relative', background: 'var(--bg-inset)',
+      backgroundImage: 'repeating-linear-gradient(45deg, var(--line) 0 1px, transparent 1px 11px)',
+      display: 'grid', placeItems: 'center',
+    }}>
+      <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--fg-3)', letterSpacing: '0.08em', background: 'var(--bg-2)', padding: '0.3rem 0.7rem', borderRadius: '4px', border: '1px solid var(--line)' }}>{label}</span>
+    </div>
   )
 }
 
-function BackIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M19 12H5M12 19l-7-7 7-7" />
-    </svg>
-  )
-}
+export default function CaseStudy({ projectId, t, lang, projects, loading, onBack }: CaseStudyProps) {
+  const project = projects.find(p => p.id === projectId)
+  const custom = project ? PROJECT_CONTENT[project.name.toLowerCase()] : null
+  const highlights = custom ? custom.highlights[lang] : project ? [
+    project.topics.length ? project.topics.slice(0, 4).join(', ') : t.caseStudy.fallbackTopic,
+    `${t.caseStudy.defaultBranch}: ${project.default_branch}`,
+    `${t.caseStudy.lastUpdated}: ${fmtDate(project.last_activity_at, lang)}`,
+  ] : []
 
-function ExternalIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M7 17L17 7M17 7H9M17 7v8" />
-    </svg>
+    <section className="section" style={{ paddingTop: 'clamp(7rem, 12vw, 11rem)', minHeight: '100svh' }}>
+      <div className="wrap" style={{ maxWidth: '52rem' }}>
+        <button onClick={onBack} className="btn btn-sm" style={{ marginBottom: '2rem' }}>
+          {Icon.back({ width: 14, height: 14 })} {t.caseStudy.backToProjects}
+        </button>
+
+        {loading && <div className="card" style={{ height: '14rem', opacity: 0.5 }} />}
+
+        {!loading && !project && (
+          <div className="card" style={{ padding: '2.4rem' }}>
+            <h1 className="display" style={{ margin: 0, fontSize: '2rem' }}>{t.caseStudy.notFoundTitle}</h1>
+            <p style={{ color: 'var(--fg-2)' }}>{t.caseStudy.notFoundText}</p>
+          </div>
+        )}
+
+        {!loading && project && (
+          <>
+            <Reveal>
+              <p className="eyebrow" style={{ marginBottom: '1.2rem' }}>{t.caseStudy.label}</p>
+              <h1 className="display" style={{ margin: 0, fontSize: 'clamp(2.4rem, 6vw, 4rem)', color: 'var(--fg)' }}>{project.name}</h1>
+              <p style={{ margin: '1.4rem 0 0', color: 'var(--fg-2)', fontSize: '1.1rem', lineHeight: 1.6 }}>{project.description || t.projects.noDescription}</p>
+              <div style={{ display: 'flex', gap: '1.5rem', marginTop: '1.6rem', flexWrap: 'wrap' }}>
+                <Meta icon={Icon.star} label={t.caseStudy.stars} value={project.star_count} />
+                <Meta icon={Icon.fork} label={t.caseStudy.forks} value={project.forks_count} />
+                <Meta label={t.caseStudy.lastUpdated} value={fmtDate(project.last_activity_at, lang)} />
+              </div>
+            </Reveal>
+
+            <Reveal delay={80} style={{ margin: '2.2rem 0' }}>
+              <Placeholder label="project screenshot / demo" />
+            </Reveal>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))', gap: '1.2rem' }}>
+              <Reveal className="card" style={{ padding: '1.8rem' }}>
+                <h2 className="display" style={{ margin: '0 0 0.9rem', fontSize: '1.3rem' }}>{t.caseStudy.challengeTitle}</h2>
+                <p style={{ margin: 0, color: 'var(--fg-2)', fontSize: '0.95rem', lineHeight: 1.65 }}>{custom ? custom.challenge[lang] : t.caseStudy.challengeText}</p>
+              </Reveal>
+              <Reveal delay={70} className="card" style={{ padding: '1.8rem' }}>
+                <h2 className="display" style={{ margin: '0 0 0.9rem', fontSize: '1.3rem' }}>{t.caseStudy.solutionTitle}</h2>
+                <p style={{ margin: 0, color: 'var(--fg-2)', fontSize: '0.95rem', lineHeight: 1.65 }}>{custom ? custom.solution[lang] : t.caseStudy.solutionText}</p>
+              </Reveal>
+            </div>
+
+            <Reveal delay={120} className="card" style={{ padding: '1.8rem', marginTop: '1.2rem' }}>
+              <h2 className="display" style={{ margin: '0 0 1.1rem', fontSize: '1.3rem' }}>{t.caseStudy.highlightsTitle}</h2>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+                {highlights.map(h => (
+                  <li key={h} style={{ display: 'flex', gap: '0.7rem', color: 'var(--fg-2)', fontSize: '0.95rem', lineHeight: 1.5 }}>
+                    <span style={{ color: 'var(--accent)', marginTop: '0.15rem' }}>{Icon.check({ width: 15, height: 15 })}</span>{h}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+
+            <Reveal delay={160} style={{ marginTop: '1.6rem' }}>
+              <a className="btn btn-accent" href={project.web_url} target="_blank" rel="noopener noreferrer">
+                {t.caseStudy.viewSource} {Icon.arrowUpRight()}
+              </a>
+            </Reveal>
+          </>
+        )}
+      </div>
+    </section>
   )
 }
